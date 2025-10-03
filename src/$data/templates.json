@@ -1,0 +1,44 @@
+{
+   "headers": {
+      "Acept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Accept-Language": "ru-RU,ru;q=0.9",
+      "Cache-Control": "max-age=0",
+      "Connection": "keep-alive",
+      "Cookie": "",
+      "Host": "steamcommunity.com",
+      "Sec-Ch-Ua": "\"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Google Chrome\";v=\"140\"",
+      "Sec-Ch-Ua-Mobile": "?0",
+      "Sec-Ch-Ua-Platform": "\"Windows\"",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "none",
+      "Sec-Fetch-User": "?1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+   },
+   "cookies": {
+      "sessionid": "",
+      "steamCountry": "",
+      "timezoneOffset": "7200,0",
+      "Steam_Language": "english",
+      "cookieSettings": "%7B%22version%22%3A1%2C%22preference_state%22%3A1%2C%22content_customization%22%3Anull%2C%22valve_analytics%22%3Anull%2C%22third_party_analytics%22%3Anull%2C%22third_party_content%22%3Anull%2C%22utm_enabled%22%3Atrue%7D"
+   },
+   "searchParamsGlobal": {
+      "norender": 1,
+      "appid": 730,
+      "query": "",
+      "search_descriptions": 0,
+      "sort_column": "name",
+      "sort_dir": "asc"
+   },
+   "searchParamsCS2": {
+      "category_730_ItemSet[]": "any",
+      "category_730_ProPlayer[]": "any",
+      "category_730_StickerCapsule[]": "any",
+      "category_730_Tournament[]": "any",
+      "category_730_TournamentTeam[]": "any",
+      "category_730_Type[]": "any",
+      "category_730_Weapon[]": "any"
+   }
+}

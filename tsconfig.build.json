@@ -1,0 +1,16 @@
+{
+   "extends": "./tsconfig.json",
+   "include": [
+      "src/**/*"
+   ],
+   "exclude": [
+      "**/__tests__/"
+   ],
+   "compilerOptions": {
+      "noEmit": false,
+      "declaration": true,
+      "outDir": "dist",
+      "rootDir": "src",
+      "resolveJsonModule": false
+   }
+}

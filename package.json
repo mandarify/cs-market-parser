@@ -1,0 +1,54 @@
+{
+   "name": "cs-market-parser",
+   "version": "0.0.1",
+   "license": "MIT",
+   "description": "Parser for Steam Counter-Strike 2 market items.",
+   "type": "module",
+   "main": "./dist/index.js",
+   "exports": {
+      ".": "./dist/index.js",
+      "./get-value": "./dist/get-values.js",
+      "./dist/*": {
+         "types": "./dist/*.d.ts"
+      }
+   },
+   "typesVersions": {
+      "*": {
+         "get-value": [
+            "dist/get-value.d.ts"
+         ]
+      }
+   },
+   "files": [
+      "dist"
+   ],
+   "scripts": {
+      "build": "tsc -p tsconfig.build.json && npx cpx \"src/$data/**/*\" dist/$data",
+      "watch": "npm run build -- --watch"
+   },
+   "author": {
+      "name": "MANDARIFY",
+      "url": "https://mandarify.org/"
+   },
+   "repository": {
+      "type": "git",
+      "url": "git+https://github.com/mandarify/cs-market-parser.git"
+   },
+   "keywords": [
+      "steam",
+      "counter strike",
+      "cs2",
+      "market",
+      "items",
+      "parser"
+   ],
+   "homepage": "https://github.com/mandarify/cs-market-parser#readme",
+   "bugs": {
+      "url": "https://github.com/mandarify/cs-market-parser/issues"
+   },
+   "devDependencies": {
+      "@types/node": "^24.6.2",
+      "ts-node": "^10.9.2",
+      "typescript": "^5.9.3"
+   }
+}
