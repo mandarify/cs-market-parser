@@ -29,7 +29,7 @@
       "appid": 730,
       "query": "",
       "search_descriptions": 0,
-      "sort_column": "name",
+      "sort_column": "default",
       "sort_dir": "asc"
    },
    "searchParamsCS2": {

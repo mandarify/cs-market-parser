@@ -1,6 +1,6 @@
 {
    "name": "cs-market-parser",
-   "version": "0.0.1",
+   "version": "0.0.2",
    "license": "MIT",
    "description": "Parser for Steam Counter-Strike 2 market items.",
    "type": "module",

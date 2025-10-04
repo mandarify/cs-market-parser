@@ -13,7 +13,10 @@ import url from "url";
 import type {
    TPagination,
    TFullPagination,
+   TMarketQueryParams,
+   TMarketSearchParamsCS2,
    TMarketSearchParams,
+   TMarketLanguage,
    TMarketHeaders,
    TMarketCookies,
    TMarketConfig,
@@ -64,7 +67,7 @@ export class MarketParser implements IMarketParser {
     * @param params * параметры поиска предметов : type TMarketSearchParams
     * @param pagination параметры пагинации : type TPagination
     */
-   init = async (params: TMarketSearchParams, pagination?: TPagination): Promise<0 | 1> => {
+   init = async (params?: TMarketQueryParams & TMarketSearchParamsCS2, pagination?: TPagination, language?: TMarketLanguage): Promise<0 | 1> => {
 
       const config = await this.getConfig();
       if (!config) return 0;
@@ -76,7 +79,9 @@ export class MarketParser implements IMarketParser {
 
       this.headers = headers;
       this.cookies = cookies;
-      this.params = { ...searchParamsGlobal, ...searchParamsCS2, ...params };
+      this.cookies.Steam_Language = language ?? "english";
+      const userParams = params ?? {}
+      this.params = { ...searchParamsGlobal, ...searchParamsCS2, ...userParams };
       this.pagination = pagination ?? { start: 0, count: 10 };
 
       if (!await this.updateHeaders()) return 0;
@@ -89,14 +94,15 @@ export class MarketParser implements IMarketParser {
     * @returns Promise<TNext> : результат запроса.
     */
    next = async (): Promise<TNext> => {
-      if (!await this.ping()) return { status: 0 };
+      const res = await this.ping();
+      if (res[0] == 0) return { status: 0 } as TNext;
       const { start, count } = this.pagination;
-      this.pagination.start = (start + count) > this.total ? this.total : (start + count);
+      this.pagination.start = (start + count) > this.total ? this.total : (res[1] + count);
       return {
          status: 1,
          pagination: this.getPagination(),
          items: this.items.slice(start),
-      };
+      } as TNext;
    }
 
    /**
@@ -116,7 +122,7 @@ export class MarketParser implements IMarketParser {
          this.headers['Cookie'] = Object.entries(this.cookies).map(([key, value]) => [key, '=', value, ';'].join("")).join(" ");
          return 1;
       } catch (error) {
-         console.log(`Ошибка: Адресс ${STEAMCOMMUNITY.org} не отвечает!\n`, error);
+         console.log(`Error: The address ${STEAMCOMMUNITY.org} is not responding!\n`, error);
          return 0;
       }
    }
@@ -160,6 +166,9 @@ export class MarketParser implements IMarketParser {
       return {
          fullname: itemRaw.name ?? null,
          hashname: itemRaw.hash_name ?? null,
+         price: itemRaw.sell_price ?? null,
+         fprice: itemRaw.sell_price_text ?? null,
+         quantity: itemRaw.sell_listings ?? null,
          img: itemRaw.asset_description.icon_url ?? null,
          type: itemRaw.asset_description.type ?? null,
       } as TMarketItem;
@@ -178,21 +187,21 @@ export class MarketParser implements IMarketParser {
     * Выполнить запрос на сайт и сохранить результат (предметы) в this.items (хранилище).
     * @returns Promise<0 | 1> : 1 - успех, 0 - ошибка.
     */
-   private ping = async (): Promise<0 | 1> => {
-      if (!this.isInit) return 0;
+   private ping = async (): Promise<[0] | [1, number]> => {
+      if (!this.isInit) return [0];
       // Формирование URL запроса
       const url: string = joinURL(STEAMCOMMUNITY.market, { ...this.params, ...this.pagination });
       try {
          // Выполнить запрос и получить данные
          const res = await fetch(url, { method: "GET", headers: this.headers });
          const resData = await res.json();
-         if (!resData) return 0;
+         if (!resData) return [0];
          this.total = resData.total_count;
          this.items.push(...this.parseSetItemsRaw(resData.results));
-         return 1;
+         return [1, resData.pagesize];
       } catch (error) {
          console.log(`Ошибка: Не удалось выполнить запрос по адрессу:\n${url}\n`, error);
-         return 0;
+         return [0];
       }
    }
 

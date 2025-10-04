@@ -8,14 +8,15 @@
 import type {
    TPagination,
    TFullPagination,
-   TMarketSearchParams,
+   TMarketSearchParamsCS2,
+   TMarketQueryParams,
+   TMarketLanguage,
    TMarketItem,
 } from "../$extra/types.js";
 
 /**
- * **Тип : TNext** - результат метода next() модуля MarketParser.
+ * **Тип : TNext** - результат выполнения запроса на вытягивания данных о предметах.
  * - **status**      : * статус выполнение метода.
- * - **total**       : общее количество предметов по запросу. 
  * - **pagination**  : данные пагинации.
  * - **items**       : масив обработанных предметов.
  */
@@ -26,15 +27,15 @@ export type TNext = {
 };
 
 /**
- * **Интерфейс : IMarketParser**
+ * **Интерфейс : IMarketParser** - интерфейс класса MarketParser.
  * - **init**           : инициализировать объект.
- * - **next**           : выполнить запрос для получения следующего набора элементов.
- * - **updateHeaders**  : обновить headers и cookie новыми и данными.
+ * - **next**           : получить следующий набор данных.
+ * - **updateHeaders**  : обновить cookies и headers (если IP заблокировали и был подключен/обновлен VPN).
  * - **getItems**       : получить все обработанные предметы.
  * - **getPagination**  : получить актуальные данные пагинации.
  */
 export interface IMarketParser {
-   init: (params: TMarketSearchParams, pagination?: TPagination) => Promise<0 | 1>;
+   init: (params?: TMarketQueryParams & TMarketSearchParamsCS2, pagination?: TPagination, language?: TMarketLanguage) => Promise<0 | 1>;
    next: () => Promise<TNext>;
    updateHeaders: () => Promise<0 | 1>;
    getItems: () => TMarketItem[];

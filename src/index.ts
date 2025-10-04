@@ -8,9 +8,11 @@
 import type {
    TPagination,
    TFullPagination,
+   TMarketQueryParams,
    TMarketSearchParamsGlobal,
    TMarketSearchParamsCS2,
    TMarketSearchParams,
+   TMarketLanguage,
    TMarketHeaders,
    TMarketCookies,
    TMarketConfig,
@@ -32,9 +34,11 @@ import { MarketParser } from "./MarketParser/MarketParser.js";
 export type {
    TPagination,
    TFullPagination,
+   TMarketQueryParams,
    TMarketSearchParamsGlobal,
    TMarketSearchParamsCS2,
    TMarketSearchParams,
+   TMarketLanguage,
    TMarketHeaders,
    TMarketCookies,
    TMarketConfig,

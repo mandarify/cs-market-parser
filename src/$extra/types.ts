@@ -8,8 +8,10 @@
       - TFullPagination             : комплексные параметры для пагинации.
 
       - TMarketSearchParams         : полный набор параметров для поиска предметов CS-2 на торговой площадке.
+      - TMarketQueryParams          : параметры для поискового запроса и сортировки.
       - TMarketSearchParamsGlobal   : общие параметры поиска на торговой площадке.
-      - TMarketSearchParamsCS2      : параметры поиска для игры CS-2.
+      - TMarketSearchParamsCS2      : параметры фильтрации предметов.
+      - TMarketLanguage             : язык названия предметов.
 
       - TMarketHeaders              : набор заголовков для https запроса на торговую площадку.
       - TMarketCookies              : необходимый набор cookies для отправки запроса на торговую площадку.
@@ -43,23 +45,15 @@ export type TFullPagination = TPagination & {
 
 
 /**
- * **Тип : TMarketSearchParamsGlobal** - общие параметры поиска на торговой площадке.
- * - *Результат*
- *    - **norender**                : формат результата (1 - JSON, 0 - HTML страница).
- * - *Приложение*
- *    - **appid**                   : id приложения, предметы которого нужно искать (730 - CS2).
+ * **Тип : TMarketQueryParams** - параметры для поискового запроса и сортировки.
  * - *Фильт*
- *    - **q**                       : поисковый запрос (null если запрос не нужен).
- *    - **search_descriptions**     : checkbox поиск в описанию предмета (1 - искать в описании, 0 - не искать).
+ *    - **query**                   : поисковый запрос.
+ *    - **search_descriptions**     : учитывать ли совпадения в описание предметов при поиске (1 - искать в описании, 0 - не искать).
  * - *Сортировка*
  *    - **sort_column**             : сортировка ('name' - по имени, 'popular' - по популярности и т.д.).
  *    - **sort_dir**                : направление сортировки ('asc' - по возрастанию, 'desc' - по убыванию).
  */
-export type TMarketSearchParamsGlobal = {
-   // Результат
-   norender?: 1,
-   // Приложение
-   appid?: 730
+export type TMarketQueryParams = {
    // Фильтр
    query?: string,
    search_descriptions?: 0 | 1,
@@ -70,7 +64,22 @@ export type TMarketSearchParamsGlobal = {
 
 
 /**
- * **Тип : TSearchParamsCS2** - параметры поиска для игры CS-2.
+ * **Тип : TMarketSearchParamsGlobal** - общие параметры поиска на торговой площадке.
+ * - *Результат*
+ *    - **norender**                : формат результата (1 - JSON, 0 - HTML страница).
+ * - *Приложение*
+ *    - **appid**                   : id приложения, предметы которого нужно искать (730 - CS2).
+ */
+export type TMarketSearchParamsGlobal = TMarketQueryParams & {
+   // Результат
+   norender: 1,
+   // Приложение
+   appid: 730
+};
+
+
+/**
+ * **Тип : TSearchParamsCS2** - параметры фильтрации предметов.
  * - **category_730_ItemSet[]**
  * - **category_730_ProPlayer[]**
  * - **category_730_StickerCapsule[]**
@@ -95,6 +104,12 @@ export type TMarketSearchParamsCS2 = {
  * @type TMarketSearchParamsGlobal & TMarketSearchParamsCS2
  */
 export type TMarketSearchParams = TMarketSearchParamsGlobal & TMarketSearchParamsCS2;
+
+
+/**
+ * **Тип : TMarketLanguage** - язык названия предметов.
+ */
+export type TMarketLanguage = "schinese" | "tchinese" | "japanese" | "koreana" | "thai" | "bulgarian" | "czech" | "danish" | "german" | "english" | "spanish" | "latam" | "greek" | "french" | "italian" | "indonesian" | "hungarian" | "dutch" | "norwegian" | "polish" | "portuguese" | "brazilian" | "romanian" | "russian" | "finnish" | "swedish" | "turkish" | "vietnamese" | "ukrainian";
 
 
 /**
@@ -127,7 +142,7 @@ export type TMarketCookies = {
    sessionid: string,
    steamCountry: string,
    timezoneOffset: string,
-   'Steam_Language': string,
+   'Steam_Language': TMarketLanguage,
    cookieSettings: string,
 };
 
@@ -173,10 +188,20 @@ export type TMarketItemRaw = {
 
 /**
  * **Тип : TMarketItem** - обработанный набор данных предмета с торговой площадки.
+ * - **fullname**       : полное название предмета на выбраном языке.
+ * - **hashname**       : оригинальное название предмета (используется для поиска).
+ * - **price**          : цена в целочисельном формате (умноженная на 100).
+ * - **price_text**     : отформатированная цена с символом валюты доллара.
+ * - **quantity**       : количество предметов на торговой площадке.
+ * - **img**            : хеш имя файла изображения.
+ * - **type**           : тип предмета.
  */
 export type TMarketItem = {
-   fullname: string,
-   hashname: string,
-   img: string,
-   type: string,
+   fullname: string | null,
+   hashname: string | null,
+   price: number | null,
+   fprice: string | null,
+   quantity: number | null,
+   img: string | null,
+   type: string | null,
 };
