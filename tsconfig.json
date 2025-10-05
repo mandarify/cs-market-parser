@@ -25,6 +25,7 @@
       "**/__fixtures__",
       "node_modules",
       "dist",
-      "build"
+      "build",
+      "assets"
    ],
 }

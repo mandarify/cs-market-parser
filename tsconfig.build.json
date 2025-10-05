@@ -4,7 +4,8 @@
       "src/**/*"
    ],
    "exclude": [
-      "**/__tests__/"
+      "**/__tests__/",
+      "assets"
    ],
    "compilerOptions": {
       "noEmit": false,

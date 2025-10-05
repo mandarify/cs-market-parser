@@ -64,8 +64,9 @@ export class MarketParser implements IMarketParser {
 
    /**
     * Инициализировать объект.
-    * @param params * параметры поиска предметов : type TMarketSearchParams
+    * @param params параметры поиска предметов : type TMarketSearchParams
     * @param pagination параметры пагинации : type TPagination
+    * @param language язык названий : type TMarketLanguage
     */
    init = async (params?: TMarketQueryParams & TMarketSearchParamsCS2, pagination?: TPagination, language?: TMarketLanguage): Promise<0 | 1> => {
 

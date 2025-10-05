@@ -3,15 +3,17 @@
 <h1 align="center"><strong>COUNTER&nbsp;STRIKE MARKET&nbsp;PARSER</strong></h1>
 
 <h5 align="center">
-   <a href="https://github.com/mandarify">
+   <a href="https://mandarify.org/" target="_blank">
       <strong>🧡 MANDARIFY 🧡</strong>
    </a>
 </h5>
 
 <p align="center">
    <a href="#ru-t"><img src="https://img.shields.io/badge/Language-Русский-green?style=flat-square"></img></a>
-   <a href="#ru-t-5"><img src="https://img.shields.io/badge/License-Polyform%E2%80%93Noncommercial%E2%80%931.0.0-blue.svg?style=flat-square"></img></a>
-   <a href="https://mandarify.org/" target="_blank"><img src="https://img.shields.io/badge/Website-mandarify.org-orange?style=flat-square"></img></a>
+   <a href="#ru-t-5"><img src="https://img.shields.io/badge/License-P%E2%80%93Noncommercial%E2%80%931.0.0-blue.svg?style=flat-square"></img></a>
+   <a href="https://github.com/mandarify/cs-market-parser" target="_blank"><img src="https://img.shields.io/github/forks/mandarify/cs-market-parser?style=flat-square&color=white"></img></a>
+   <a href="https://www.npmjs.com/package/cs-market-parser" target="_blank"><img src="https://img.shields.io/npm/v/cs-market-parser?style=flat-square&color=white"></img></a>
+   <a href="https://www.npmjs.com/package/cs-market-parser" target="_blank"><img src="https://img.shields.io/npm/dt/cs-market-parser?style=flat-square&color=white"></img></a>
 </p>
 
 <p align="center">
@@ -28,6 +30,12 @@ stars: https://img.shields.io/github/stars/<user>/<repo>
 forks: https://img.shields.io/github/forks/<user>/<repo>
 issues: https://img.shields.io/github/issues/<user>/<repo> 
 -->
+
+<!-- ==================================================================================== -->
+
+<p align="center">
+  <img src="./assets/images/example.jpg" alt="Logo" width="80%"/>
+</p>
 
 <!-- ==================================================================================== -->
 
