@@ -1,6 +1,8 @@
+<p id="top"></p>
+
 <h1 align="center"><strong>COUNTER&nbsp;STRIKE MARKET&nbsp;PARSER</strong></h1>
 
-<h5 align="center" id="top">
+<h5 align="center">
    <a href="https://github.com/mandarify">
       <strong>🧡 MANDARIFY 🧡</strong>
    </a>
@@ -9,11 +11,11 @@
 <p align="center">
    <a href="#ru-t"><img src="https://img.shields.io/badge/Language-Русский-green?style=flat-square"></img></a>
    <a href="#ru-t-5"><img src="https://img.shields.io/badge/License-Polyform%E2%80%93Noncommercial%E2%80%931.0.0-blue.svg?style=flat-square"></img></a>
-   <a href="https://mandarify.org/"><img src="https://img.shields.io/badge/Website-mandarify.org-orange?style=flat-square"></img></a>
+   <a href="https://mandarify.org/" target="_blank"><img src="https://img.shields.io/badge/Website-mandarify.org-orange?style=flat-square"></img></a>
 </p>
 
 <p align="center">
-   <a href="https://buymeacoffee.com/mandarify"><img src="https://img.shields.io/badge/Buy%20Me%20Coffee-yellow?style=for-the-badge"></img></a>
+   <a href="https://buymeacoffee.com/mandarify" target="_blank"><img src="https://img.shields.io/badge/Buy%20Me%20Coffee-yellow?style=for-the-badge"></img></a>
 </p>
 
 <!-- 
@@ -64,7 +66,7 @@ issues: https://img.shields.io/github/issues/<user>/<repo>
 <h2 align="center" id="ru-t-1"><strong>ОПИСАНИЕ</strong></h2>
 
 > &nbsp;  
-> **Counter Strike Market Parser** — это программный модуль, который позволяет парсить данные предметов Counter Strike с торговой площадки [Steam Market][market].
+> **Counter Strike Market Parser** — это программный модуль, который позволяет парсить данные предметов Counter Strike с торговой площадки [Steam Market][market].  
 > &nbsp;  
 
 <h4 id="ru-t-1-0-1"><strong>Возможности</strong></h4>
@@ -111,9 +113,9 @@ main();
 
 <h3 id="ru-t-3-1"><strong>ОБОЗНАЧЕНИЯ</strong></h3>
 
-**`*`** *— обязательный параметр.*
-**`?`** *— необязательный параметр.*
-**`+`** *— значение по умолчанию*
+**`*`** *— обязательный параметр.*  
+**`?`** *— необязательный параметр.*  
+**`+`** *— значение по умолчанию*  
 
 <hr>
 
@@ -212,11 +214,11 @@ getPagination: () => TFullPagination;
 Результат: [TMarketItem[]](#ru-t-3-4-6) – массив предметов.
 
 
-<h5 id="ru-t-3-3-1-5"><strong>👉 getItems</strong></h5>
+<h5 id="ru-t-3-3-1-5"><strong>👉 getPagination</strong></h5>
 
 Вызов: `getPagination()`
 
-Результат: [TFullPagination[]](#ru-t-3-4-2) – данные пагинации.
+Результат: [TFullPagination](#ru-t-3-4-2) – данные пагинации.
 
 <hr>
 
@@ -262,7 +264,7 @@ total: number // общее количество предметов.
 
 <h4 id="ru-t-3-4-3"><strong>🔹TMarketLanguage</strong></h4>
 
-*— язык названия предметов.*
+*— язык названия предметов (поддерживаются только значения из Steam API).*
 
 | Value | Default | Language |
 |:------|:-------:|:---------|
@@ -305,7 +307,7 @@ total: number // общее количество предметов.
 ```ts
 query?: // поисковый запрос.
 search_descriptions?: // учитывать ли при поиске совпадения в описание предметов.
-sort_column?: // параметр сортировкки предметов.
+sort_column?: // параметр сортировки предметов.
 sort_dir?: // направление сортировки
 ```
 
@@ -339,7 +341,7 @@ sort_dir?: // направление сортировки
 ```
 
 > **`any`** – *значение по умолчанию (нет фильтрации).*  
-> **`string`** *– аргумены фильтрации. =ДОРАБОТАТЬ=*  
+> **`string`** *– аргументы фильтрации (поддерживаются только значения из Steam API).  
 
 <!-- ==================================================================================== -->
 
@@ -378,9 +380,9 @@ type:       string | null // тип предмета.
 *— результат выполнения запроса на вытягивания данных о предметах.*
 
 ```ts
-status:        // статус выполнение запроса.
+status:        // статус выполнения запроса.
 pagination?:   // данные пагинации.
-items?:        // масив обработанных предметов.
+items?:        // массив обработанных предметов.
 ```
 
 | Property | X | Type | Description |
@@ -425,8 +427,8 @@ items?:        // масив обработанных предметов.
 Для отработки алгоритма парсинга необходимо настроить параметры (`params`, `pagination`, `language`), либо использовать функционал по умолчанию без настройки параметров.
 
 ```ts
-import fs from "fs";
 import MarketParser from "cs-market-parser";
+import fs from "fs";
 import type {
    TPagination,
    TMarketLanguage,
@@ -475,7 +477,8 @@ main();
 <h4 id="ru-t-4-0-1"><strong>01 · Парсинг всех предметов Counter Strike (по умолчанию).</strong></h4>
 
 ```ts
-// import 
+import MarketParser from "cs-market-parser";
+// ...import 
 
 async function main() {
 
@@ -500,7 +503,8 @@ main();
 <h4 id="ru-t-4-0-2"><strong>02 · Парсинг всех контейнеров на немецком языке.</strong></h4>
 
 ```ts
-// import 
+import MarketParser from "cs-market-parser";
+// ...import 
 
 const params: TMarketQueryParams & TMarketSearchParamsCS2 = {
    "category_730_Type[]": "tag_CSGO_Type_WeaponCase",
